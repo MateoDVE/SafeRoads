@@ -3,8 +3,8 @@ import type { HistoricalRecord } from '../types';
 import type { Sensor } from '../types';
 import type { Vehicle } from '../types';
 
-
 export const mockAccidents: Accident[] = [
+  // --- DATOS ORIGINALES (MOCKS) ---
   {
     id: 'ACC-001',
     vehiculoId: 'VEH-001',
@@ -13,7 +13,7 @@ export const mockAccidents: Accident[] = [
     tipo: 'IMPACTO',
     fecha: '28/10/2025',
     hora: '14:23:15',
-    coordenadas: { lat: -17.3935, lng: -66.1570 },
+    coordenadas: { lat: -17.3935, lng: -66.157 },
     direccion: 'Av. América esquina Av. Heroínas',
     estado: 'PENDIENTE_RESPUESTA',
     criticidad: 'CRITICA',
@@ -25,7 +25,7 @@ export const mockAccidents: Accident[] = [
         telefono: '+591 4 4567890',
         relacion: 'Esposa',
         notificado: true,
-        horaNotificacion: '14:23:18'
+        horaNotificacion: '14:23:18',
       },
       {
         id: 'C2',
@@ -33,9 +33,9 @@ export const mockAccidents: Accident[] = [
         telefono: '+591 70123456',
         relacion: 'Hermano',
         notificado: true,
-        horaNotificacion: '14:23:18'
-      }
-    ]
+        horaNotificacion: '14:23:18',
+      },
+    ],
   },
   {
     id: 'ACC-002',
@@ -58,9 +58,9 @@ export const mockAccidents: Accident[] = [
         telefono: '+591 71234567',
         relacion: 'Padre',
         notificado: true,
-        horaNotificacion: '14:15:45'
-      }
-    ]
+        horaNotificacion: '14:15:45',
+      },
+    ],
   },
   {
     id: 'ACC-003',
@@ -84,10 +84,109 @@ export const mockAccidents: Accident[] = [
         telefono: '+591 72345678',
         relacion: 'Esposa',
         notificado: true,
-        horaNotificacion: '13:58:22'
-      }
-    ]
-  }
+        horaNotificacion: '13:58:22',
+      },
+    ],
+  },
+
+  // --- DATOS IMPORTADOS DE LA SIMULACIÓN (simulation_data.json) ---
+  // Estos datos han sido enriquecidos para que la aplicación no falle
+  {
+    id: 'SIM-001',
+    vehiculoId: 'VEH-001',
+    placa: 'SIM-1001',
+    conductor: 'Conductor Simulado A',
+    tipo: 'IMPACTO', // Mapeado de 'impacto'
+    fecha: '01/12/2025',
+    hora: '22:43:22',
+    coordenadas: { lat: -17.415527, lng: -66.114814 },
+    direccion: 'Ubicación GPS: -17.4155, -66.1148',
+    estado: 'PENDIENTE_RESPUESTA',
+    criticidad: 'ALTA', // Severidad 3
+    tiempoTranscurrido: 'Reciente',
+    notas: '[SIMULACIÓN] Velocidad: 60 km/h | Aceleración: 38.51 m/s²',
+    contactosNotificados: [
+      {
+        id: 'CS-1',
+        nombre: 'Contacto Simulado 1',
+        telefono: '+591 60000001',
+        relacion: 'Familiar',
+        notificado: false,
+      },
+    ],
+  },
+  {
+    id: 'SIM-002',
+    vehiculoId: 'VEH-001',
+    placa: 'SIM-1002',
+    conductor: 'Conductor Simulado B',
+    tipo: 'VOLCADURA', // Mapeado de 'volcadura'
+    fecha: '01/12/2025',
+    hora: '22:43:22',
+    coordenadas: { lat: -17.415527, lng: -66.114814 },
+    direccion: 'Ubicación GPS: -17.4155, -66.1148',
+    estado: 'PENDIENTE_RESPUESTA',
+    criticidad: 'CRITICA', // Severidad 4
+    tiempoTranscurrido: 'Reciente',
+    notas: '[SIMULACIÓN] Velocidad: 45 km/h | Giro violento detectado',
+    contactosNotificados: [
+      {
+        id: 'CS-2',
+        nombre: 'Contacto Simulado 2',
+        telefono: '+591 60000002',
+        relacion: 'Padre',
+        notificado: false,
+      },
+    ],
+  },
+  {
+    id: 'SIM-003',
+    vehiculoId: 'VEH-001',
+    placa: 'SIM-1003',
+    conductor: 'Conductor Simulado C',
+    tipo: 'DESACELERACION_BRUSCA', // Mapeado de 'desaceleracion_brusca'
+    fecha: '01/12/2025',
+    hora: '22:43:22',
+    coordenadas: { lat: -17.415527, lng: -66.114814 },
+    direccion: 'Ubicación GPS: -17.4155, -66.1148',
+    estado: 'PENDIENTE_RESPUESTA',
+    criticidad: 'ALTA', // Severidad 3
+    tiempoTranscurrido: 'Reciente',
+    notas: '[SIMULACIÓN] Frenado de emergencia a 70 km/h',
+    contactosNotificados: [
+      {
+        id: 'CS-3',
+        nombre: 'Contacto Simulado 3',
+        telefono: '+591 60000003',
+        relacion: 'Hermano',
+        notificado: false,
+      },
+    ],
+  },
+  {
+    id: 'SIM-004',
+    vehiculoId: 'VEH-001',
+    placa: 'SIM-1004',
+    conductor: 'Conductor Simulado D',
+    tipo: 'IMPACTO', // Mapeado de 'impacto_lateral'
+    fecha: '01/12/2025',
+    hora: '22:43:22',
+    coordenadas: { lat: -17.415527, lng: -66.114814 },
+    direccion: 'Ubicación GPS: -17.4155, -66.1148',
+    estado: 'PENDIENTE_RESPUESTA',
+    criticidad: 'MEDIA', // Severidad 2
+    tiempoTranscurrido: 'Reciente',
+    notas: '[SIMULACIÓN] Impacto Lateral a 55 km/h',
+    contactosNotificados: [
+      {
+        id: 'CS-4',
+        nombre: 'Contacto Simulado 4',
+        telefono: '+591 60000004',
+        relacion: 'Cónyuge',
+        notificado: false,
+      },
+    ],
+  },
 ];
 
 export const mockVehicles: Vehicle[] = [
@@ -99,7 +198,7 @@ export const mockVehicles: Vehicle[] = [
     conductor: 'Juan Carlos Pérez',
     telefonoContacto: '+591 70987654',
     sensorId: 'SNS-001',
-    estado: 'activo'
+    estado: 'activo',
   },
   {
     id: 'VEH-002',
@@ -109,7 +208,7 @@ export const mockVehicles: Vehicle[] = [
     conductor: 'Ana María Rojas',
     telefonoContacto: '+591 71234567',
     sensorId: 'SNS-002',
-    estado: 'activo'
+    estado: 'activo',
   },
   {
     id: 'VEH-003',
@@ -119,7 +218,7 @@ export const mockVehicles: Vehicle[] = [
     conductor: 'Carlos Mendoza',
     telefonoContacto: '+591 72456789',
     sensorId: 'SNS-003',
-    estado: 'activo'
+    estado: 'activo',
   },
   {
     id: 'VEH-004',
@@ -129,7 +228,7 @@ export const mockVehicles: Vehicle[] = [
     conductor: 'Patricia Sánchez',
     telefonoContacto: '+591 73567890',
     sensorId: 'SNS-004',
-    estado: 'activo'
+    estado: 'activo',
   },
   {
     id: 'VEH-005',
@@ -139,8 +238,8 @@ export const mockVehicles: Vehicle[] = [
     conductor: 'Miguel Ángel Vargas',
     telefonoContacto: '+591 74678901',
     sensorId: 'SNS-005',
-    estado: 'activo'
-  }
+    estado: 'activo',
+  },
 ];
 
 export const mockSensors: Sensor[] = [
@@ -149,36 +248,36 @@ export const mockSensors: Sensor[] = [
     nombre: 'Sensor Acelerómetro CBB-4567',
     estado: 'ALERTA',
     ultimaConexion: '14:23:15',
-    vehiculoAsociado: 'CBB-4567'
+    vehiculoAsociado: 'CBB-4567',
   },
   {
     id: 'SNS-002',
     nombre: 'Sensor Acelerómetro CBB-8923',
     estado: 'ALERTA',
     ultimaConexion: '14:15:42',
-    vehiculoAsociado: 'CBB-8923'
+    vehiculoAsociado: 'CBB-8923',
   },
   {
     id: 'SNS-003',
     nombre: 'Sensor Acelerómetro CBB-1122',
     estado: 'CONECTADO',
     ultimaConexion: '14:25:00',
-    vehiculoAsociado: 'CBB-1122'
+    vehiculoAsociado: 'CBB-1122',
   },
   {
     id: 'SNS-004',
     nombre: 'Sensor Acelerómetro CBB-5566',
     estado: 'CONECTADO',
     ultimaConexion: '14:24:55',
-    vehiculoAsociado: 'CBB-5566'
+    vehiculoAsociado: 'CBB-5566',
   },
   {
     id: 'SNS-005',
     nombre: 'Sensor Acelerómetro CBB-2341',
     estado: 'CONECTADO',
     ultimaConexion: '14:24:58',
-    vehiculoAsociado: 'CBB-2341'
-  }
+    vehiculoAsociado: 'CBB-2341',
+  },
 ];
 
 export const mockHistoricalRecords: HistoricalRecord[] = [
@@ -191,7 +290,7 @@ export const mockHistoricalRecords: HistoricalRecord[] = [
     tipo: 'VOLCADURA',
     ubicacion: 'Circunvalación altura Cala Cala',
     tiempoRespuesta: '5 min 30 seg',
-    resultado: 'Atendido - Trasladado a Hospital Viedma'
+    resultado: 'Atendido - Trasladado a Hospital Viedma',
   },
   {
     id: 'HIST-002',
@@ -202,7 +301,7 @@ export const mockHistoricalRecords: HistoricalRecord[] = [
     tipo: 'IMPACTO',
     ubicacion: 'Av. Petrolera y Av. Circunvalación',
     tiempoRespuesta: '4 min 15 seg',
-    resultado: 'Atendido - Sin lesiones graves'
+    resultado: 'Atendido - Sin lesiones graves',
   },
   {
     id: 'HIST-003',
@@ -213,7 +312,7 @@ export const mockHistoricalRecords: HistoricalRecord[] = [
     tipo: 'DESACELERACION_BRUSCA',
     ubicacion: 'Av. América altura Plaza Colón',
     tiempoRespuesta: '6 min 45 seg',
-    resultado: 'Falsa alarma - Frenado de emergencia'
+    resultado: 'Falsa alarma - Frenado de emergencia',
   },
   {
     id: 'HIST-004',
@@ -224,7 +323,7 @@ export const mockHistoricalRecords: HistoricalRecord[] = [
     tipo: 'IMPACTO',
     ubicacion: 'Av. Blanco Galindo Km 6',
     tiempoRespuesta: '7 min 20 seg',
-    resultado: 'Atendido - Lesiones leves'
+    resultado: 'Atendido - Lesiones leves',
   },
   {
     id: 'HIST-005',
@@ -235,6 +334,6 @@ export const mockHistoricalRecords: HistoricalRecord[] = [
     tipo: 'VOLCADURA',
     ubicacion: 'Av. Circunvalación altura Quillacollo',
     tiempoRespuesta: '8 min 10 seg',
-    resultado: 'Atendido - Trasladado a Hospital Germán Urquidi'
-  }
+    resultado: 'Atendido - Trasladado a Hospital Germán Urquidi',
+  },
 ];

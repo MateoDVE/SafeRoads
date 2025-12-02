@@ -9,9 +9,15 @@ interface DashboardProps {
   accidents: Accident[];
   sensors: any[];
   onUpdateAccidentStatus: (id: string, status: Accident['estado']) => void;
+  onUpdateContacts: (accidentId: string, contactId: string) => void;
 }
 
-export function Dashboard({ accidents, sensors, onUpdateAccidentStatus }: DashboardProps) {
+export function Dashboard({
+  accidents,
+  sensors,
+  onUpdateAccidentStatus,
+  onUpdateContacts,
+}: DashboardProps) {
   const [selectedAccident, setSelectedAccident] = useState<Accident | null>(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
@@ -32,7 +38,6 @@ export function Dashboard({ accidents, sensors, onUpdateAccidentStatus }: Dashbo
           />
         </div>
       </div>
-
       {/* Right Sidebar */}
       <div className="col-span-4 h-full space-y-4 overflow-hidden">
         {/* Sensor Status */}
@@ -49,13 +54,13 @@ export function Dashboard({ accidents, sensors, onUpdateAccidentStatus }: Dashbo
           />
         </div>
       </div>
-
       {/* Accident Details Modal */}
       <AccidentDetailsModal
         accident={selectedAccident}
         isOpen={isModalOpen}
         onClose={() => setIsModalOpen(false)}
         onUpdateStatus={onUpdateAccidentStatus}
+        onUpdateContacts={onUpdateContacts}
       />
     </div>
   );

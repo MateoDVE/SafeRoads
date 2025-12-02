@@ -6,41 +6,60 @@ import { Dashboard } from './components/Dashboard';
 import { VehicleManagement } from './components/VehicleManagement';
 import { HistoricalLog } from './components/HistoricalLog';
 import { Toaster } from './components/ui/sonner';
+// Usamos SOLO los datos de mockData (que ahora incluyen la simulación)
 import { mockAccidents, mockVehicles, mockSensors, mockHistoricalRecords } from './data/mockData';
 import type { Accident, Vehicle } from './types';
 
 export default function App() {
+  // Inicialización simple y directa
   const [accidents, setAccidents] = useState<Accident[]>(mockAccidents);
   const [vehicles, setVehicles] = useState<Vehicle[]>(mockVehicles);
   const [activeTab, setActiveTab] = useState('dashboard');
 
   const handleUpdateAccidentStatus = (id: string, status: Accident['estado']) => {
-    setAccidents(accidents.map(acc => 
-      acc.id === id ? { ...acc, estado: status } : acc
-    ));
+    setAccidents(accidents.map((acc) => (acc.id === id ? { ...acc, estado: status } : acc)));
+  };
+
+  const handleUpdateContacts = (accidentId: string, contactId: string) => {
+    const now = new Date();
+    const timeString = `${now.getHours().toString().padStart(2, '0')}:${now.getMinutes().toString().padStart(2, '0')}`;
+
+    setAccidents((prev) =>
+      prev.map((acc) => {
+        if (acc.id !== accidentId) return acc;
+
+        return {
+          ...acc,
+          contactosNotificados: acc.contactosNotificados.map((contact) =>
+            contact.id === contactId
+              ? { ...contact, notificado: true, horaNotificacion: timeString }
+              : contact
+          ),
+        };
+      })
+    );
   };
 
   const handleAddVehicle = (vehicle: Omit<Vehicle, 'id'>) => {
     const newVehicle: Vehicle = {
       ...vehicle,
-      id: `VEH-${String(vehicles.length + 1).padStart(3, '0')}`
+      id: `VEH-${String(vehicles.length + 1).padStart(3, '0')}`,
     };
     setVehicles([...vehicles, newVehicle]);
   };
 
   const handleUpdateVehicle = (id: string, updates: Partial<Vehicle>) => {
-    setVehicles(vehicles.map(v => v.id === id ? { ...v, ...updates } : v));
+    setVehicles(vehicles.map((v) => (v.id === id ? { ...v, ...updates } : v)));
   };
 
   const handleDeleteVehicle = (id: string) => {
-    setVehicles(vehicles.filter(v => v.id !== id));
+    setVehicles(vehicles.filter((v) => v.id !== id));
   };
 
-  const pendingAccidentsCount = accidents.filter(a => a.estado === 'PENDIENTE_RESPUESTA').length;
+  const pendingAccidentsCount = accidents.filter((a) => a.estado === 'PENDIENTE_RESPUESTA').length;
 
   return (
     <div className="min-h-screen bg-slate-950">
-      {/* Header */}
       <header className="bg-slate-900 border-b border-slate-800 px-6 py-4">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -63,7 +82,8 @@ export default function App() {
               <div className="flex items-center gap-2 px-4 py-2 bg-red-950 rounded-lg border border-red-800 animate-pulse">
                 <Bell className="w-4 h-4 text-red-400" />
                 <span className="text-red-400 text-sm">
-                  {pendingAccidentsCount} {pendingAccidentsCount === 1 ? 'alerta pendiente' : 'alertas pendientes'}
+                  {pendingAccidentsCount}{' '}
+                  {pendingAccidentsCount === 1 ? 'alerta pendiente' : 'alertas pendientes'}
                 </span>
               </div>
             )}
@@ -75,12 +95,11 @@ export default function App() {
         </div>
       </header>
 
-      {/* Main Content */}
       <main className="p-6">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="h-[calc(100vh-140px)]">
           <TabsList className="bg-slate-900 border border-slate-800 mb-4">
-            <TabsTrigger 
-              value="dashboard" 
+            <TabsTrigger
+              value="dashboard"
               className="data-[state=active]:bg-slate-800 data-[state=active]:text-white text-slate-400"
             >
               <LayoutDashboard className="w-4 h-4 mr-2" />
@@ -89,22 +108,22 @@ export default function App() {
                 <Badge className="ml-2 bg-red-600 text-white">{pendingAccidentsCount}</Badge>
               )}
             </TabsTrigger>
-            <TabsTrigger 
-              value="vehicles" 
+            <TabsTrigger
+              value="vehicles"
               className="data-[state=active]:bg-slate-800 data-[state=active]:text-white text-slate-400"
             >
               <Car className="w-4 h-4 mr-2" />
               Gestión de Vehículos
             </TabsTrigger>
-            <TabsTrigger 
-              value="history" 
+            <TabsTrigger
+              value="history"
               className="data-[state=active]:bg-slate-800 data-[state=active]:text-white text-slate-400"
             >
               <FileText className="w-4 h-4 mr-2" />
               Registro Histórico
             </TabsTrigger>
-            <TabsTrigger 
-              value="settings" 
+            <TabsTrigger
+              value="settings"
               className="data-[state=active]:bg-slate-800 data-[state=active]:text-white text-slate-400"
             >
               <Settings className="w-4 h-4 mr-2" />
@@ -118,6 +137,7 @@ export default function App() {
                 accidents={accidents}
                 sensors={mockSensors}
                 onUpdateAccidentStatus={handleUpdateAccidentStatus}
+                onUpdateContacts={handleUpdateContacts}
               />
             </TabsContent>
 
@@ -140,26 +160,11 @@ export default function App() {
                   <Settings className="w-6 h-6 text-blue-400" />
                   Configuración del Sistema
                 </h2>
-                <p className="text-slate-400">
-                  Configuración de usuarios, notificaciones y parámetros del sistema.
-                </p>
                 <div className="mt-6 space-y-4">
                   <div className="p-4 bg-slate-800 rounded-lg border border-slate-700">
                     <h3 className="text-white mb-2">Gestión de Usuarios</h3>
                     <p className="text-slate-400 text-sm">
                       Administrar cuentas de operadores y personal de emergencia
-                    </p>
-                  </div>
-                  <div className="p-4 bg-slate-800 rounded-lg border border-slate-700">
-                    <h3 className="text-white mb-2">Configuración de Notificaciones</h3>
-                    <p className="text-slate-400 text-sm">
-                      Personalizar alertas y métodos de notificación automática
-                    </p>
-                  </div>
-                  <div className="p-4 bg-slate-800 rounded-lg border border-slate-700">
-                    <h3 className="text-white mb-2">Parámetros de Sensores</h3>
-                    <p className="text-slate-400 text-sm">
-                      Ajustar umbrales de detección y sensibilidad de los acelerómetros
                     </p>
                   </div>
                 </div>
@@ -169,12 +174,7 @@ export default function App() {
         </Tabs>
       </main>
 
-      {/* Toast Notifications */}
-      <Toaster 
-        position="top-right" 
-        theme="dark"
-        richColors
-      />
+      <Toaster position="top-right" theme="dark" richColors />
     </div>
   );
 }
